@@ -1,645 +1,412 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RP Book World | Premium Digital E-Books</title>
-    
-    <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #0f172a;
-            --primary-light: #1e293b;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --success: #10b981;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11152a">
+  <meta name="description" content="RP Book World पर मौलिक कहानियाँ, ई-बुक्स, जोक्स और पहेलियाँ पढ़ें।">
+  <meta name="robots" content="index,follow">
+  <title>RP Book World | कहानियाँ, ई-बुक्स, जोक्स और पहेलियाँ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#192541;--text:#f4f6ff;--muted:#aab4cd;--line:rgba(255,255,255,.1);--accent:#9d8cff;--accent2:#62d4c5;--danger:#ff777f;--shadow:0 18px 50px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% -10%,rgba(117,93,255,.19),transparent 34%),var(--bg);color:var(--text);font-family:Hind,Arial,sans-serif;line-height:1.65}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.topbar{position:sticky;top:0;z-index:30;background:rgba(11,16,32,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;gap:24px;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.17rem;letter-spacing:-.4px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#917fff,#5ed5c1);display:grid;place-items:center;color:#11152a;font-weight:900;font-size:1.1rem;box-shadow:0 8px 24px #725bff44}.navlinks{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.navlinks button,.mobile-menu button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:11px;font-weight:600}.navlinks button:hover,.navlinks button.active{background:var(--panel2);color:#fff}.nav-search{width:245px;max-width:28vw;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 13px;color:#fff;outline:none}.nav-search:focus,.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9d8cff22}.hero{padding:72px 0 46px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:34px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c8c0ff;background:#9d8cff18;border:1px solid #9d8cff3d;border-radius:999px;padding:6px 12px;font-size:.87rem;font-weight:700}.hero h1{font-family:'DM Sans',Hind,sans-serif;font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.11;letter-spacing:-1.8px;margin:18px 0}.hero h1 span{background:linear-gradient(100deg,#b7aaff,#74e2d1);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.12rem;max-width:650px;margin:0 0 25px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn:hover{transform:translateY(-1px)}.btn-primary{background:linear-gradient(135deg,#9d8cff,#7464e8);color:white;box-shadow:0 9px 26px #7965ec35}.btn-secondary{background:var(--panel2);border:1px solid var(--line);color:#fff}.btn-small{padding:7px 11px;font-size:.9rem}.hero-visual{min-height:315px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#202b4a,#11182d);box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}.hero-visual:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#9885ff25;filter:blur(4px);right:-45px;top:-65px}.book-stack{position:relative;display:flex;align-items:center;justify-content:center;height:265px;gap:13px;transform:rotate(-5deg)}.book{width:130px;height:190px;border-radius:9px 15px 15px 9px;box-shadow:12px 16px 25px #0007;display:flex;flex-direction:column;justify-content:space-between;padding:17px;color:#17162b;font-weight:800}.book:nth-child(1){background:linear-gradient(145deg,#a9f1db,#4fae9e);transform:translateY(28px) rotate(-11deg)}.book:nth-child(2){background:linear-gradient(145deg,#d2c5ff,#8977ec);z-index:2}.book:nth-child(3){background:linear-gradient(145deg,#ffd9a4,#e99a69);transform:translateY(24px) rotate(12deg)}.book small{font-size:.72rem;letter-spacing:1px}.book strong{font-size:1.35rem;line-height:1.2}.book em{font-style:normal;font-size:.7rem}.quick-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.stat-pill{background:#ffffff0a;border:1px solid var(--line);padding:9px 13px;border-radius:12px;color:var(--muted);font-size:.9rem}.stat-pill b{color:#fff;margin-right:5px}.section{padding:26px 0 36px;scroll-margin-top:95px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.section-head h2{margin:0;font-size:1.75rem;line-height:1.3}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.96rem}.text-link{color:#c7bcff;background:none;border:0;font-weight:700}.category-row{display:flex;gap:9px;overflow:auto;padding:2px 0 14px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 13px;border-radius:999px}.chip.active,.chip:hover{background:#9d8cff22;color:#fff;border-color:#9d8cff75}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:linear-gradient(160deg,#17213b,#11182b);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 9px 28px #00000017;min-width:0}.cover{height:175px;background:linear-gradient(135deg,#2b3658,#1a2440);display:grid;place-items:center;overflow:hidden;color:#c9c2ff;font-size:2.3rem}.cover img{width:100%;height:100%;object-fit:cover}.card-body{padding:16px}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#b8b4d9;font-size:.82rem;margin-bottom:7px}.tag{background:#9d8cff1c;color:#cfc6ff;border-radius:999px;padding:2px 9px}.card h3{margin:0 0 6px;font-size:1.18rem;line-height:1.35}.card p{margin:0;color:var(--muted);font-size:.96rem;white-space:pre-wrap;overflow-wrap:anywhere}.card-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.answer{margin-top:12px;padding:11px 13px;border-radius:12px;background:#62d4c51a;border:1px solid #62d4c544;color:#c8fff4;white-space:pre-wrap}.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;grid-column:1/-1}.search-results{padding:12px 0 30px}.ad-slot{margin:28px auto;min-height:90px;border:1px dashed #ffffff20;border-radius:14px;display:none;align-items:center;justify-content:center;color:#76819a;font-size:.85rem}.footer{border-top:1px solid var(--line);margin-top:36px;padding:34px 0;color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:#c8c0ff;text-decoration:none;margin-right:14px}.modal{position:fixed;inset:0;background:#050814d9;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:min(780px,100%);max-height:88vh;overflow:auto;background:#141d34;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.modal-top h2{margin:0 0 5px}.close{border:1px solid var(--line);background:var(--panel2);color:#fff;border-radius:10px;width:38px;height:38px}.reader-body{white-space:pre-wrap;overflow-wrap:anywhere;color:#e5e9f7;line-height:1.9;margin-top:18px}.notice{padding:13px 15px;border-radius:12px;background:#9d8cff14;border:1px solid #9d8cff3b;color:#ded8ff;margin:15px 0}.hidden{display:none!important}
+    /* Studio */
+    body.studio-mode{background:#0b1020}.studio-shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.studio-side{background:#10182c;border-right:1px solid var(--line);padding:23px 17px;position:sticky;top:0;height:100vh}.studio-side .brand{margin:0 0 32px 7px}.side-label{color:#75819d;font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;padding:12px 10px 5px}.side-link{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#aeb8d1;text-align:left;padding:11px 12px;border-radius:11px;margin:3px 0}.side-link.active,.side-link:hover{background:#252e4c;color:white}.studio-main{padding:28px;min-width:0}.studio-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.studio-top h1{font-family:'DM Sans',Hind,sans-serif;margin:0;font-size:1.8rem}.studio-top p{margin:2px 0 0;color:var(--muted)}.studio-panel{background:#141d34;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}.studio-panel h2{margin:0 0 15px;font-size:1.2rem}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.metric{background:linear-gradient(145deg,#1b2744,#141d34);border:1px solid var(--line);border-radius:15px;padding:16px}.metric span{color:var(--muted);font-size:.9rem}.metric strong{display:block;font-family:'DM Sans',sans-serif;font-size:1.8rem;margin-top:5px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-field{display:flex;flex-direction:column;gap:5px;min-width:0}.form-field.full{grid-column:1/-1}.form-field label{font-size:.91rem;color:#cbd3e7;font-weight:600}.field{width:100%;background:#0d1529;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:white;outline:none;min-height:43px}.field::placeholder{color:#697590}.field option{background:#111a30}.field.textarea{min-height:145px;resize:vertical}.help{font-size:.8rem;color:#8995af}.checkline{display:flex;align-items:center;gap:9px;color:#cbd3e7}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:.91rem}th{color:#9eabc6;font-weight:600}td{color:#e6eafa}.status{border-radius:999px;padding:3px 9px;font-size:.78rem}.status.published{background:#62d4c51c;color:#8ef0db}.status.draft{background:#ffc9791c;color:#ffd89a}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(440px,100%);background:#141d34;border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:var(--shadow)}.login-card h1{margin:0 0 5px}.login-card p{color:var(--muted);margin:0 0 20px}.login-card .form-field{margin:13px 0}.studio-note{font-size:.85rem;color:#94a0ba;margin-top:13px}.category-manage{display:grid;grid-template-columns:1fr 1fr;gap:10px}.category-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:#0f172b;padding:9px 11px;border-radius:10px}.alert{padding:11px 13px;border-radius:10px;margin:12px 0;font-size:.92rem}.alert.error{background:#ff777f18;border:1px solid #ff777f50;color:#ffb5b9}.alert.success{background:#62d4c51a;border:1px solid #62d4c54d;color:#9af2df}
+    @media(max-width:900px){.nav{flex-wrap:wrap;padding:12px 0}.navlinks{order:3;width:100%;overflow:auto;flex-wrap:nowrap}.nav-search{max-width:none;width:210px}.hero{grid-template-columns:1fr;padding-top:48px}.hero-visual{min-height:250px}.book-stack{height:210px}.book{height:160px;width:112px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-shell{grid-template-columns:1fr}.studio-side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:13px}.studio-side .brand{margin:0 0 10px}.studio-side nav{display:flex;overflow:auto}.studio-side .side-label{display:none}.side-link{white-space:nowrap;width:auto}.studio-main{padding:20px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.wrap{width:calc(100% - 26px)}.brand{font-size:1.02rem}.nav-search{order:2;width:100%;max-width:none}.hero{padding:35px 0 25px}.hero h1{font-size:2.55rem}.hero-visual{min-height:220px;padding:10px}.book-stack{height:190px}.book{height:145px;width:100px;padding:12px}.book strong{font-size:1.1rem}.grid{grid-template-columns:1fr}.cover{height:190px}.section-head h2{font-size:1.45rem}.studio-main{padding:14px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.category-manage{grid-template-columns:1fr}.metric-grid{gap:9px}.metric{padding:12px}.metric strong{font-size:1.5rem}.studio-top{align-items:flex-start;flex-direction:column}.modal-box{padding:17px}}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Top Announcement Bar */
-        .top-notice-bar {
-            background: #fff1f2;
-            color: var(--accent);
-            padding: 8px 15px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 600;
-            border-bottom: 1px solid #fecdd3;
-            letter-spacing: 0.3px;
-        }
-
-        /* Header & Navigation */
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 16px 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: white;
-        }
-
-        .logo-container i {
-            font-size: 26px;
-            color: var(--accent);
-        }
-
-        .logo-container h1 {
-            font-family: 'Rozha One', serif;
-            font-size: 24px;
-            letter-spacing: 1px;
-            white-space: nowrap;
-        }
-
-        .search-box {
-            position: relative;
-            flex: 1;
-            max-width: 450px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 10px 40px 10px 16px;
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            outline: none;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            font-size: 14px;
-            transition: all 0.3s ease;
-        }
-
-        .search-box input:focus {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: var(--accent);
-        }
-
-        .search-box input::placeholder {
-            color: #94a3b8;
-        }
-
-        .search-box i {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #cbd5e1;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .btn-my-library {
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .btn-my-library:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* Hero Banner */
-        .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            text-align: center;
-            padding: 55px 20px 45px;
-            border-bottom: 4px solid var(--accent);
-        }
-
-        .hero h2 {
-            font-family: 'Rozha One', serif;
-            font-size: 34px;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-
-        .hero p {
-            color: #94a3b8;
-            font-size: 15px;
-            max-width: 650px;
-            margin: 0 auto 16px;
-            line-height: 1.6;
-        }
-
-        .trust-badges {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-            font-size: 13px;
-            color: #cbd5e1;
-        }
-
-        .trust-badge-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .trust-badge-item i {
-            color: var(--success);
-        }
-
-        /* Container & Categories */
-        .container {
-            max-width: 1200px;
-            margin: 35px auto;
-            padding: 0 20px;
-            flex: 1;
-        }
-
-        .category-filters {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 35px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 9px 22px;
-            border-radius: 25px;
-            border: 1px solid var(--border-color);
-            background: white;
-            color: var(--text-main);
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
-        }
-
-        /* Books Grid */
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-            gap: 25px;
-        }
-
-        .book-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-color);
-        }
-
-        .book-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
-        }
-
-        .book-cover {
-            height: 190px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 45px;
-        }
-
-        .badge-cat {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .badge-format {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(225, 29, 72, 0.9);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 10px;
-            font-weight: 700;
-        }
-
-        .book-info {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .book-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            color: var(--text-main);
-        }
-
-        .book-author {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .book-desc {
-            font-size: 13px;
-            color: #475569;
-            line-height: 1.5;
-            margin-bottom: 16px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .card-price-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-            padding-top: 10px;
-            border-top: 1px dashed var(--border-color);
-        }
-
-        .price-box {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-
-        .price-current {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .price-original {
-            font-size: 13px;
-            color: #94a3b8;
-            text-decoration: line-through;
-        }
-
-        .delivery-note {
-            font-size: 11px;
-            color: var(--success);
-            font-weight: 600;
-        }
-
-        .buy-btn {
-            margin-top: auto;
-            width: 100%;
-            padding: 11px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .buy-btn:hover {
-            background: var(--accent);
-            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary);
-            color: #94a3b8;
-            margin-top: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px 25px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-        }
-
-        .footer-col h3 {
-            color: white;
-            font-size: 16px;
-            margin-bottom: 14px;
-        }
-
-        .footer-col p {
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 8px;
-        }
-
-        .footer-links a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 13px;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding: 18px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 12px;
-            color: #64748b;
-        }
-
-        .footer-bottom strong {
-            color: #cbd5e1;
-        }
-
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .search-box {
-                max-width: 100%;
-            }
-            .nav-actions {
-                justify-content: space-between;
-            }
-        }
-    </style>
+.policy-page{max-width:900px;margin:32px auto;padding:clamp(18px,4vw,34px)}.policy-page h1{font-size:2rem;margin:14px 0}.policy-page h2{margin:24px 0 8px;font-size:1.25rem}.policy-page p{color:#cbd3e7;overflow-wrap:anywhere}.policy-page a{color:#c8c0ff}.legal-content{min-height:260px}.studio-note{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}.alert{padding:10px 12px;border-radius:10px;margin:12px 0}.alert.error{background:#ff777f18;color:#ffb6bb;border:1px solid #ff777f55}.alert.success{background:#62d4c518;color:#9cebdc;border:1px solid #62d4c555}
+@media(max-width:900px){.nav{align-items:flex-start;flex-direction:column;padding:14px 0;gap:12px}.navlinks{width:100%;overflow:auto;flex-wrap:nowrap}.nav-search{width:100%;max-width:none}.hero{grid-template-columns:1fr;padding-top:42px}.hero-visual{min-height:260px}.book-stack{height:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-shell{grid-template-columns:1fr}.studio-side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.studio-side nav{display:flex;flex-wrap:wrap}.studio-main{padding:18px}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1160px)}.grid{grid-template-columns:1fr}.hero h1{font-size:2.35rem}.book{width:95px;height:155px;padding:12px}.book strong{font-size:1.05rem}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.studio-main{padding:12px}.studio-panel{padding:15px}.studio-top{align-items:flex-start;flex-direction:column}.modal-box{padding:17px}.footer-inner{flex-direction:column}}
+  </style>
+  <script>
+    // Supabase चरण में केवल अपना Project URL और Publishable Key यहाँ भरेंगे। Secret/Service Role key कभी न डालें।
+    window.RPW_CONFIG = { supabaseUrl: "", supabasePublishableKey: "" };
+  </script>
 </head>
 <body>
-
-    <!-- Top Digital Product Disclaimer -->
-    <div class="top-notice-bar">
-        <i class="fa-solid fa-cloud-arrow-down"></i> 100% Digital PDF Store • Instant Download Post-Payment • No Physical Shipping
-    </div>
-
-    <!-- Header Section -->
-    <header>
-        <a href="#" class="logo-container">
-            <i class="fa-solid fa-book-open-reader"></i>
-            <h1>RP Book World</h1>
-        </a>
-
-        <div class="search-box">
-            <input type="text" id="searchInput" onkeyup="searchBooks()" placeholder="E-book, Ghazal ya Author khojein...">
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </div>
-
-        <div class="nav-actions">
-            <button class="btn-my-library" onclick="openLibraryNotice()">
-                <i class="fa-solid fa-book-bookmark"></i> My Library
-            </button>
-        </div>
-    </header>
-
-    <!-- Hero Banner -->
-    <section class="hero">
-        <h2>Welcome to RP Book World</h2>
-        <p>Premium Hindi Kahaniya, Novels aur Ghazalon ka digital sangrah. Surakshit payment karein aur turant original PDF prapt karein.</p>
-        
-        <div class="trust-badges">
-            <div class="trust-badge-item"><i class="fa-solid fa-shield-halved"></i> 100% Secure Payment</div>
-            <div class="trust-badge-item"><i class="fa-solid fa-bolt"></i> Instant PDF Access</div>
-            <div class="trust-badge-item"><i class="fa-solid fa-infinity"></i> Lifetime Account Storage</div>
-        </div>
-    </section>
-
-    <!-- Main Content Container -->
-    <main class="container">
-        <!-- Categories -->
-        <div class="category-filters">
-            <button class="filter-btn active" onclick="filterCategory(event, 'all')">Sabhi (All)</button>
-            <button class="filter-btn" onclick="filterCategory(event, 'kahani')">📖 Kahaniya</button>
-            <button class="filter-btn" onclick="filterCategory(event, 'novel')">📕 Novels</button>
-            <button class="filter-btn" onclick="filterCategory(event, 'ghazal')">✍️ Ghazal</button>
-        </div>
-
-        <!-- Books Grid Container -->
-        <div class="books-grid" id="booksGrid">
-            <!-- Dynamic JavaScript Rendering -->
-        </div>
+<div id="publicApp">
+    <header class="topbar"><div class="wrap nav">
+      <a class="brand" href="?page=home" aria-label="RP Book World Home"><span class="brand-mark">RP</span><span>RP Book World</span></a>
+      <nav class="navlinks" aria-label="मुख्य नेविगेशन">
+        <button class="active" data-page="home">होम</button><button data-page="stories">कहानियाँ</button><button data-page="ebooks">ई-बुक्स</button><button data-page="jokes">जोक्स</button><button data-page="riddles">पहेलियाँ</button>
+      </nav>
+      <input id="siteSearch" class="nav-search" type="search" placeholder="कहानी, जोक्स या किताब खोजें..." aria-label="वेबसाइट पर खोजें">
+    </div></header>
+    <main class="wrap">
+      <section id="hero" class="hero">
+        <div><span class="eyebrow">✦ पढ़िए · सीखिए · मुस्कुराइए</span><h1>हर कहानी में <span>एक नई दुनिया</span></h1><p>मौलिक कहानियों, रोचक ई-बुक्स, मजेदार जोक्स और दिमाग घुमाने वाली पहेलियों की आपकी अपनी जगह।</p><div class="hero-actions"><button class="btn btn-primary" data-page="stories">कहानियाँ पढ़ें <span>→</span></button><button class="btn btn-secondary" data-page="ebooks">ई-बुक्स देखें</button></div><div class="quick-stats"><div class="stat-pill"><b id="statStories">0</b> कहानियाँ</div><div class="stat-pill"><b id="statEbooks">0</b> ई-बुक्स</div><div class="stat-pill"><b id="statJokes">0</b> जोक्स और पहेलियाँ</div></div></div>
+        <div class="hero-visual" aria-hidden="true"><div class="book-stack"><div class="book"><small>RP BOOK WORLD</small><strong>नई<br>सोच</strong><em>STORIES</em></div><div class="book"><small>RP BOOK WORLD</small><strong>कहानियों<br>की दुनिया</strong><em>READ & GROW</em></div><div class="book"><small>RP BOOK WORLD</small><strong>मुस्कान<br>का पिटारा</strong><em>JOKES</em></div></div></div>
+      </section>
+      <div id="connectionNotice" class="notice hidden"></div>
+      <section id="searchSection" class="search-results hidden"><div class="section-head"><div><h2>खोज के नतीजे</h2><p id="searchSummary">आपकी खोज के अनुसार सामग्री</p></div><button id="clearSearch" class="btn btn-secondary btn-small">खोज हटाएँ</button></div><div id="searchGrid" class="grid"></div></section>
+      <section id="categorySection" class="section"><div class="section-head"><div><h2>अपनी पसंद चुनें</h2><p>कैटेगरी के अनुसार सामग्री देखें</p></div></div><div id="categoryChips" class="category-row"><span class="chip active">सभी</span></div></section>
+      <section id="homeSections">
+        <section class="section" id="featuredSection"><div class="section-head"><div><h2>चुनिंदा कहानियाँ</h2><p>आपके पढ़ने के लिए खास कहानियाँ</p></div><button class="text-link" data-page="stories">सभी कहानियाँ →</button></div><div id="featuredGrid" class="grid"></div></section>
+        <section class="section"><div class="section-head"><div><h2>नई ई-बुक्स</h2><p>नई किताबें और डिजिटल रीडिंग</p></div><button class="text-link" data-page="ebooks">सभी ई-बुक्स →</button></div><div id="homeEbooks" class="grid"></div></section>
+        <section class="section"><div class="section-head"><div><h2>जोक्स और पहेलियाँ</h2><p>थोड़ी हँसी और दिमागी कसरत</p></div><button class="text-link" data-page="jokes">और देखें →</button></div><div id="homeFun" class="grid"></div></section>
+      </section>
+      <section id="listingPage" class="section hidden"><div class="section-head"><div><h2 id="listingTitle">कहानियाँ</h2><p id="listingDescription">पढ़ने के लिए सामग्री</p></div></div><div id="listingGrid" class="grid"></div></section>
+      <div class="ad-slot" id="adSlot">विज्ञापन स्थान — AdSense स्वीकृति और विज्ञापन कोड जोड़ने के बाद दिखाई देगा</div>
     </main>
+    <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="?page=home"><span class="brand-mark">RP</span><span>RP Book World</span></a><p>कहानियों, ज्ञान और मनोरंजन की डिजिटल दुनिया।</p></div><div><a href="?page=about">हमारे बारे में</a><a href="?page=contact">संपर्क</a><a href="?page=privacy">प्राइवेसी पॉलिसी</a><a href="?page=terms">नियम और शर्तें</a><a href="?page=disclaimer">डिस्क्लेमर</a></div></div></footer>
+  </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-col">
-                <h3>RP Book World</h3>
-                <p>Aapka vishwasniya digital e-book platform jahan aapko milti hain original aur premium Hindi kitabein PDF format mein.</p>
-                <p><i class="fa-solid fa-envelope"></i> contact@rpbookworld.com</p>
-            </div>
-            <div class="footer-col">
-                <h3>Customer Service</h3>
-                <ul class="footer-links">
-                    <li><a href="#terms">Terms & Conditions</a></li>
-                    <li><a href="#privacy">Privacy Policy</a></li>
-                    <li><a href="#refund">Refund & Cancellation</a></li>
-                    <li><a href="#delivery">Digital Delivery Policy</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Security Notice</h3>
-                <p>Hamare sabhi digital PDF files secured hain. Payment verify hone ke baad instant download link generate hota hai jo 20 minute ke liye valid rehta hai.</p>
-            </div>
+
+<div id="legalPage" class="hidden">
+  <main class="wrap section">
+    <article class="studio-panel policy-page">
+      <section class="legal-content" data-legal="about">
+        <span class="eyebrow">RP Book World</span><h1>हमारे बारे में</h1>
+        <p>RP Book World एक डिजिटल रीडिंग प्लेटफॉर्म है जहाँ पाठक कहानियाँ, ई-बुक्स, जोक्स और पहेलियाँ पढ़ सकते हैं। हमारा उद्देश्य पाठकों को मौलिक, उपयोगी और मनोरंजक सामग्री एक सरल और सुविधाजनक जगह पर उपलब्ध कराना है।</p>
+        <h2>हमारी सामग्री</h2><p>हमारी वेबसाइट पर प्रकाशित सामग्री को उसकी कैटेगरी के अनुसार व्यवस्थित किया जाता है ताकि पाठक आसानी से अपनी पसंद की सामग्री खोज सकें। जहाँ संभव हो, हम मौलिक लेखन और स्पष्ट स्रोत जानकारी को प्राथमिकता देते हैं।</p>
+        <h2>संपर्क</h2><p>वेबसाइट, सामग्री या कॉपीराइट से संबंधित प्रश्नों के लिए संपर्क पेज का उपयोग करें।</p>
+      </section>
+      <section class="legal-content hidden" data-legal="contact">
+        <span class="eyebrow">RP Book World</span><h1>संपर्क करें</h1>
+        <p>वेबसाइट, सामग्री, सुझाव, सुधार या कॉपीराइट संबंधी अनुरोध के लिए हमसे संपर्क करें।</p>
+        <div class="notice">वेबसाइट प्रकाशित करने से पहले यहाँ अपना वास्तविक और काम करने वाला संपर्क ईमेल अवश्य जोड़ें।</div>
+        <p><strong>ईमेल:</strong> अपना संपर्क ईमेल यहाँ जोड़ें।</p>
+        <p>किसी सामग्री के अधिकार या गलती के संबंध में संदेश भेजते समय उस पेज का URL और समस्या का संक्षिप्त विवरण दें।</p>
+      </section>
+      <section class="legal-content hidden" data-legal="privacy">
+        <span class="eyebrow">RP Book World</span><h1>प्राइवेसी पॉलिसी</h1>
+        <p><strong>महत्वपूर्ण:</strong> इस नीति को प्रकाशित करने से पहले अपनी वास्तविक वेबसाइट, संपर्क ईमेल और वास्तव में उपयोग की जाने वाली सेवाओं के अनुसार जाँचें और अपडेट करें।</p>
+        <h2>हम कौन-सी जानकारी एकत्र कर सकते हैं</h2><p>साइट होस्टिंग, सुरक्षा और तकनीकी संचालन के दौरान सर्वर लॉग, IP पता, ब्राउज़र/डिवाइस संबंधी सीमित जानकारी और अनुरोध का समय प्रोसेस हो सकता है। यदि आप हमें ईमेल करते हैं तो आपके संदेश में दी गई जानकारी का उपयोग आपके अनुरोध का उत्तर देने के लिए किया जाएगा।</p>
+        <h2>Cookies और विज्ञापन</h2><p>यदि इस वेबसाइट पर Google AdSense या अन्य विज्ञापन सेवाएँ सक्षम की जाती हैं, तो Google और तीसरे पक्ष के विक्रेता विज्ञापन दिखाने, उनकी प्रभावशीलता मापने और पहले देखे गए विज्ञापनों को नियंत्रित करने के लिए cookies, web beacons, IP addresses या अन्य identifiers का उपयोग कर सकते हैं। तीसरे पक्ष के विक्रेता इस वेबसाइट या अन्य वेबसाइटों पर आपकी पिछली विज़िट के आधार पर विज्ञापन दिखाने के लिए cookies का उपयोग कर सकते हैं।</p>
+        <p>Google की विज्ञापन cookies के उपयोग के बारे में अधिक जानकारी और विकल्पों के लिए <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a> देखें। Google द्वारा साझेदार साइटों पर डेटा उपयोग के बारे में <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">यह जानकारी</a> पढ़ें। कुछ तीसरे पक्ष के विज्ञापन कुकी विकल्पों के लिए <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">AboutAds.info</a> देखें।</p>
+        <h2>Third-party services</h2><p>वेबसाइट को चलाने के लिए hosting, database और file storage जैसी सेवाओं का उपयोग किया जा सकता है। यदि विज्ञापन या analytics सेवाएँ जोड़ी जाती हैं, तो उनके डेटा-प्रोसेसिंग तरीके उनकी अपनी privacy policies के अधीन होंगे। यहाँ केवल उन्हीं सेवाओं का विवरण रखें जो वास्तव में वेबसाइट पर सक्रिय हों।</p>
+        <h2>बच्चों की गोपनीयता</h2><p>हम जानबूझकर बच्चों से व्यक्तिगत जानकारी एकत्र करने का उद्देश्य नहीं रखते। माता-पिता या अभिभावक को कोई चिंता हो तो संपर्क पेज के माध्यम से सूचित करें।</p>
+        <h2>नीति में बदलाव</h2><p>सेवाओं या लागू आवश्यकताओं में बदलाव होने पर इस नीति को अपडेट किया जा सकता है।</p>
+        <h2>संपर्क</h2><p>गोपनीयता संबंधी प्रश्नों के लिए संपर्क पेज पर दिया गया ईमेल उपयोग करें।</p>
+      </section>
+      <section class="legal-content hidden" data-legal="terms">
+        <span class="eyebrow">RP Book World</span><h1>नियम और शर्तें</h1>
+        <p>RP Book World का उपयोग करके आप इन सामान्य शर्तों से सहमत होते हैं। साइट पर उपलब्ध सामग्री व्यक्तिगत, गैर-व्यावसायिक पढ़ने के लिए है, जब तक किसी सामग्री के साथ अलग लाइसेंस या अनुमति न दी गई हो।</p>
+        <h2>सामग्री के अधिकार</h2><p>वेबसाइट पर प्रकाशित मौलिक लेखन, डिजाइन और अन्य सामग्री के अधिकार संबंधित अधिकारधारक के पास रहेंगे। बिना अनुमति सामग्री को कॉपी, पुनर्प्रकाशित, बेचना या अपने नाम से प्रस्तुत करना उचित नहीं है।</p>
+        <h2>सही उपयोग</h2><p>वेबसाइट का उपयोग कानूनसम्मत तरीके से करें। वेबसाइट की सुरक्षा, उपलब्धता या अन्य उपयोगकर्ताओं के अनुभव को नुकसान पहुँचाने का प्रयास न करें।</p>
+        <h2>बाहरी लिंक</h2><p>कुछ पेजों पर बाहरी वेबसाइटों के लिंक हो सकते हैं। उन वेबसाइटों की सामग्री और नीतियों के लिए हम जिम्मेदार नहीं हैं।</p>
+        <h2>बदलाव</h2><p>हम समय-समय पर इन शर्तों को अपडेट कर सकते हैं।</p>
+      </section>
+      <section class="legal-content hidden" data-legal="disclaimer">
+        <span class="eyebrow">RP Book World</span><h1>डिस्क्लेमर</h1>
+        <p>RP Book World पर उपलब्ध सामग्री सामान्य जानकारी, शिक्षा और मनोरंजन के उद्देश्य से प्रकाशित की जाती है। हम सामग्री को सही और उपयोगी रखने का प्रयास करते हैं, लेकिन हर सामग्री की पूर्णता, सटीकता या नवीनता की गारंटी नहीं देते।</p>
+        <p>कहानियों और मनोरंजन सामग्री में वर्णित पात्र, घटनाएँ या परिस्थितियाँ काल्पनिक हो सकती हैं। किसी समानता को जानबूझकर वास्तविक व्यक्ति या घटना से जोड़कर न माना जाए, जब तक ऐसा स्पष्ट रूप से न बताया गया हो।</p>
+        <p>बाहरी वेबसाइटों के लिंक केवल सुविधा के लिए दिए जा सकते हैं। उन साइटों की सामग्री और सेवाओं पर हमारा नियंत्रण नहीं है।</p>
+        <p>किसी सामग्री में त्रुटि या अधिकार संबंधी चिंता हो तो संपर्क पेज के माध्यम से बताएं।</p>
+      </section>
+      <p><a href="?page=home" class="text-link">← मुख्य वेबसाइट पर वापस जाएँ</a></p>
+    </article>
+  </main>
+  <footer class="footer"><div class="wrap"><a href="?page=privacy">प्राइवेसी पॉलिसी</a> · <a href="?page=terms">नियम और शर्तें</a> · <a href="?page=disclaimer">डिस्क्लेमर</a> · <a href="?page=contact">संपर्क</a></div></footer>
+</div>
+<div id="readerModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle"><div class="modal-box"><div class="modal-top"><div><div id="readerMeta" class="meta"></div><h2 id="readerTitle"></h2></div><button class="close" id="closeReader" aria-label="बंद करें">✕</button></div><div id="readerBody" class="reader-body"></div><div id="readerActions" class="form-actions"></div></div></div>
+
+
+<div id="studioApp" class="hidden"><div id="studioLogin" class="login-wrap"><div class="login-card">
+    <a class="brand" href="?page=home"><span class="brand-mark">RP</span><span>RP Book World Studio</span></a>
+    <h1 style="margin-top:22px">Admin Login</h1>
+    <p>यह निजी कंटेंट मैनेजमेंट स्टूडियो है। केवल अधिकृत एडमिन लॉगिन कर सकता है।</p>
+    <div id="loginMessage"></div>
+    <form id="loginForm">
+      <div class="form-field"><label for="loginEmail">ईमेल</label><input class="field" id="loginEmail" type="email" autocomplete="username" required placeholder="आपका Admin Email"></div>
+      <div class="form-field"><label for="loginPassword">पासवर्ड</label><input class="field" id="loginPassword" type="password" autocomplete="current-password" required placeholder="पासवर्ड"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">सुरक्षित लॉगिन करें</button>
+    </form>
+    <div class="studio-note">यहाँ कोई सार्वजनिक Sign Up विकल्प नहीं है। एडमिन अकाउंट Supabase Authentication में बनाया जाता है।</div>
+    <p style="margin-top:18px"><a href="?page=home" style="color:#c8c0ff">← पब्लिक वेबसाइट पर जाएँ</a></p>
+  </div></div>
+
+  <div id="previewModal" class="modal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-top"><div><div class="meta"><span class="tag">Preview</span></div><h2 id="previewTitle">Preview</h2></div><button class="close" id="closePreview" type="button">✕</button></div><p id="previewExcerpt" style="color:var(--muted)"></p><div id="previewBody" class="reader-body"></div><div id="previewAnswer" class="answer hidden"></div><div id="previewCover" class="cover hidden" style="margin-top:18px"></div></div></div>
+
+  <div id="studioDashboard" class="studio-shell hidden">
+    <aside class="studio-side">
+      <a class="brand" href="?page=home"><span class="brand-mark">RP</span><span>RP Studio</span></a>
+      <div class="side-label">Workspace</div>
+      <nav>
+        <button class="side-link active" data-stab="overview">▦ Dashboard</button>
+        <button class="side-link" data-stab="content">▤ सभी कंटेंट</button>
+        <button class="side-link" data-stab="editor">＋ नया कंटेंट</button>
+        <button class="side-link" data-stab="categories">◇ कैटेगरी</button>
+      </nav>
+      <div class="side-label" style="margin-top:25px">Website</div>
+      <a class="side-link" href="?page=home" target="_blank" rel="noopener">↗ वेबसाइट देखें</a>
+      <button class="side-link" id="logoutBtn">⇥ लॉग आउट</button>
+    </aside>
+    <main class="studio-main">
+      <header class="studio-top"><div><h1 id="studioHeading">Dashboard</h1><p id="studioSubheading">आपकी वेबसाइट की सामग्री एक ही जगह से मैनेज करें।</p></div><span class="tag" id="adminEmailLabel">Admin</span></header>
+      <section id="studioOverview" class="studio-tab">
+        <div class="metric-grid">
+          <div class="metric"><span>कुल कंटेंट</span><strong id="mTotal">0</strong></div>
+          <div class="metric"><span>Published</span><strong id="mPublished">0</strong></div>
+          <div class="metric"><span>Drafts</span><strong id="mDraft">0</strong></div>
+          <div class="metric"><span>ई-बुक्स</span><strong id="mEbooks">0</strong></div>
         </div>
-        <div class="footer-bottom">
-            <p>© 2026 <strong>RP Book World</strong>. All Rights Reserved. Fully Digital Products • Zero Physical Delivery.</p>
-        </div>
-    </footer>
+        <div class="studio-panel"><h2>शुरुआत कैसे करें?</h2><p style="color:var(--muted);margin:0">“नया कंटेंट” से कहानी, जोक, पहेली या ई-बुक जोड़ें। पहले Draft सेव कर सकते हैं; Publish करने पर सामग्री पब्लिक वेबसाइट पर दिखाई देगी। यहाँ से जो बदलाव करोगे, वह डेटाबेस में सेव होगा—वेबसाइट का कोड बदलने की जरूरत नहीं होगी।</p><div class="form-actions"><button class="btn btn-primary" data-stab="editor">＋ नया कंटेंट जोड़ें</button><a class="btn btn-secondary" href="?page=home" target="_blank" rel="noopener">वेबसाइट खोलें ↗</a></div></div>
+        <div class="studio-panel"><h2>हाल ही में बदला गया कंटेंट</h2><div id="recentRows" class="table-wrap"></div></div>
+      </section>
+      <section id="studioContent" class="studio-tab hidden"><div class="studio-panel"><div class="section-head"><div><h2>सभी कंटेंट</h2><p>कंटेंट को एडिट, डिलीट या उसकी स्थिति बदलें।</p></div><button class="btn btn-primary btn-small" data-stab="editor">＋ नया कंटेंट</button></div><div class="table-wrap" id="allRows"></div></div></section>
+      <section id="studioEditor" class="studio-tab hidden"><div class="studio-panel">
+        <div class="section-head"><div><h2 id="editorHeading">नया कंटेंट जोड़ें</h2><p>जानकारी भरें और Draft सेव करें या Publish करें।</p></div><button class="btn btn-secondary btn-small" id="resetEditor">नया फॉर्म</button></div>
+        <div id="editorMessage"></div>
+        <form id="contentForm"><div class="form-grid">
+          <div class="form-field"><label for="fType">कंटेंट का प्रकार *</label><select id="fType" class="field" required><option value="story">कहानी</option><option value="ebook">ई-बुक</option><option value="joke">जोक</option><option value="riddle">पहेली</option></select></div>
+          <div class="form-field"><label for="fCategory">कैटेगरी</label><select id="fCategory" class="field"><option value="">बिना कैटेगरी</option></select></div>
+          <div class="form-field full"><label for="fTitle">शीर्षक *</label><input id="fTitle" class="field" maxlength="180" required placeholder="कंटेंट का नाम"></div>
+          <div class="form-field full"><label for="fSlug">URL Slug (खाली छोड़ें तो अपने-आप बनेगा)</label><input id="fSlug" class="field" maxlength="180" placeholder="example-story"></div>
+          <div class="form-field full"><label for="fExcerpt">छोटा विवरण</label><textarea id="fExcerpt" class="field textarea" style="min-height:85px" maxlength="500" placeholder="कार्ड पर दिखाई देने वाला छोटा परिचय"></textarea></div>
+          <div class="form-field full"><label for="fBody">मुख्य सामग्री / कहानी / जोक / पहेली *</label><textarea id="fBody" class="field textarea" required placeholder="यहाँ पूरी सामग्री लिखें..."></textarea></div>
+          <div class="form-field full hidden" id="answerField"><label for="fAnswer">पहेली का जवाब *</label><textarea id="fAnswer" class="field textarea" style="min-height:90px" placeholder="सही जवाब"></textarea></div>
+          <div class="form-field"><label for="fCover">कवर इमेज (JPG, PNG, WEBP; अधिकतम 5 MB)</label><input id="fCover" class="field" type="file" accept="image/jpeg,image/png,image/webp"><span class="help" id="coverHelp">ई-बुक या कहानी के लिए कवर अपलोड करें।</span></div>
+          <div class="form-field hidden" id="pdfField"><label for="fPdf">PDF फाइल (अधिकतम 40 MB)</label><input id="fPdf" class="field" type="file" accept="application/pdf"><span class="help" id="pdfHelp">PDF निजी Storage में सुरक्षित रहेगी।</span></div>
+          <div class="form-field"><label for="fSeoTitle">SEO Title</label><input id="fSeoTitle" class="field" maxlength="180" placeholder="खोज इंजन के लिए शीर्षक"></div>
+          <div class="form-field"><label for="fSeoDescription">SEO Description</label><input id="fSeoDescription" class="field" maxlength="300" placeholder="खोज परिणामों के लिए विवरण"></div>
+          <div class="form-field"><label for="fStatus">प्रकाशन स्थिति</label><select id="fStatus" class="field"><option value="draft">Draft — सिर्फ Admin</option><option value="published">Publish — वेबसाइट पर दिखेगा</option></select></div>
+          <div class="form-field"><label class="checkline"><input id="fFeatured" type="checkbox"> होमपेज पर चुनिंदा कंटेंट में दिखाएँ</label></div>
+        </div><div class="form-actions"><button class="btn btn-primary" type="submit" id="saveDraftBtn">सेव करें</button><button class="btn btn-secondary" type="button" id="publishBtn">Publish करें</button><button class="btn btn-secondary" type="button" id="previewBtn">Preview</button><button class="btn btn-secondary" type="button" id="cancelEditBtn">रद्द करें</button></div></form>
+      </div></section>
+      <section id="studioCategories" class="studio-tab hidden">
+        <div class="studio-panel"><h2>नई कैटेगरी बनाएँ</h2><form id="categoryForm" class="form-grid"><div class="form-field"><label for="newCatType">किस प्रकार के कंटेंट के लिए?</label><select id="newCatType" class="field"><option value="story">कहानी</option><option value="ebook">ई-बुक</option><option value="joke">जोक</option><option value="riddle">पहेली</option></select></div><div class="form-field"><label for="newCatName">कैटेगरी का नाम</label><input id="newCatName" class="field" required maxlength="80" placeholder="जैसे: हॉरर कहानियाँ"></div><div class="form-field full"><button class="btn btn-primary" type="submit">कैटेगरी जोड़ें</button></div></form></div>
+        <div class="studio-panel"><h2>मौजूदा कैटेगरी</h2><div id="categoryRows" class="category-manage"></div></div>
+      </section>
+    </main>
+  </div>
 
-    <!-- JavaScript Business Logic -->
-    <script>
-        // STRICT PRICING & METADATA (Client Bundle excludes raw book content for security)
-        const booksData = [
-            {
-                id: 1,
-                title: "Ek Nayi Shuruaat",
-                author: "Rahul Pushpad",
-                category: "kahani",
-                price: 99,
-                originalPrice: 199,
-                bgGradient: "linear-gradient(135deg, #ff7e5f, #feb47b)",
-                desc: "Ek prerak sangharsh aur kismat badalne wale ladke ki dilchasp dastan."
-            },
-            {
-                id: 2,
-                title: "Dil Ki Bazaarein",
-                author: "RP Shayar",
-                category: "ghazal",
-                price: 99,
-                originalPrice: 149,
-                bgGradient: "linear-gradient(135deg, #6a11cb, #2575fc)",
-                desc: "Jazbaaton aur ishq ke rangon mein dholi hui khubsurat ghazalon ka sangrah."
-            },
-            {
-                id: 3,
-                title: "The Mysterious Journey",
-                author: "Rahul Pushpad",
-                category: "novel",
-                price: 149,
-                originalPrice: 299,
-                bgGradient: "linear-gradient(135deg, #11998e, #38ef7d)",
-                desc: "Rahasya, romanch aur suspense se bhari ek anokhi safar ki kahani."
-            }
-        ];
+</div><script>
 
-        // Render Books Grid
-        function displayBooks(items) {
-            const container = document.getElementById('booksGrid');
-            container.innerHTML = '';
-            
-            if(items.length === 0) {
-                container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Koi kitabein uplabdh nahi hain.</p>`;
-                return;
-            }
+(() => {
+  'use strict';
+  // Supabase Dashboard > Project Settings > API Keys से Project URL और Publishable key भरें। Secret key यहाँ कभी न डालें।
+  const SUPABASE_URL = window.RPW_CONFIG?.supabaseUrl || '';
+  const SUPABASE_PUBLISHABLE_KEY = window.RPW_CONFIG?.supabasePublishableKey || '';
+  const COVER_BUCKET = 'book-covers';
+  const PDF_BUCKET = 'ebooks-secure';
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const cleanText = value => String(value ?? '').trim();
+  const configReady = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && !SUPABASE_URL.includes('YOUR_PROJECT_REF') && !SUPABASE_PUBLISHABLE_KEY.includes('YOUR_SUPABASE_PUBLISHABLE_KEY') && window.supabase?.createClient);
+  let db = null;
+  if (configReady) db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
-            items.forEach(book => {
-                const card = document.createElement('div');
-                card.className = 'book-card';
-                card.innerHTML = `
-                    <div class="book-cover" style="background: ${book.bgGradient};">
-                        <span class="badge-cat">${book.category}</span>
-                        <span class="badge-format">PDF</span>
-                        <i class="fa-solid fa-book-bookmark"></i>
-                    </div>
-                    <div class="book-info">
-                        <div class="book-title">${book.title}</div>
-                        <div class="book-author">By ${book.author}</div>
-                        <div class="book-desc">${book.desc}</div>
-                        
-                        <div class="card-price-row">
-                            <div class="price-box">
-                                <span class="price-current">₹${book.price}</span>
-                                <span class="price-original">₹${book.originalPrice}</span>
-                            </div>
-                            <span class="delivery-note"><i class="fa-solid fa-bolt"></i> Instant Download</span>
-                        </div>
+  const state = {content:[],categories:[],page:'home',categoryId:'all',search:''};
+  const typeNames = {story:'कहानी',ebook:'ई-बुक',joke:'जोक',riddle:'पहेली'};
+  const pageTypes = {stories:'story',ebooks:'ebook',jokes:'joke',riddles:'riddle'};
 
-                        <button class="buy-btn" onclick="initiatePurchase(${book.id})">
-                            <i class="fa-solid fa-cart-shopping"></i> Abhi Kharidein (Buy Now)
-                        </button>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
+  function showNotice(message, isError=false) {
+    const el = $('#connectionNotice'); if (!el) return;
+    el.textContent = message; el.classList.remove('hidden'); el.style.borderColor = isError ? '#ff777f66' : '#9d8cff66';
+  }
+  function coverUrl(path) {
+    if (!path || !db) return '';
+    return db.storage.from(COVER_BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+  function cardMarkup(item) {
+    const category = item.category?.name || typeNames[item.content_type] || 'सामग्री';
+    const image = item.cover_path ? `<img loading="lazy" src="${escapeHTML(coverUrl(item.cover_path))}" alt="${escapeHTML(item.title)}">` : `<span>✦</span>`;
+    const body = item.excerpt || (item.content_type==='joke' || item.content_type==='riddle' ? item.body : '');
+    let actions = '';
+    if (item.content_type === 'riddle') actions = `<div class="card-actions"><button class="btn btn-secondary btn-small" data-answer="${item.id}">जवाब देखें</button></div><div id="answer-${item.id}" class="answer hidden">${escapeHTML(item.answer || 'इस पहेली का जवाब अभी जोड़ा नहीं गया है।')}</div>`;
+    else if (item.content_type === 'ebook') actions = `<div class="card-actions"><button class="btn btn-primary btn-small" data-ebook="${item.id}">ई-बुक पढ़ें ↗</button></div>`;
+    else if (item.content_type === 'joke') actions = '';
+    else actions = `<div class="card-actions"><button class="btn btn-secondary btn-small" data-open="${item.id}">पूरी कहानी पढ़ें →</button></div>`;
+    const directJoke = item.content_type === 'joke' ? `<p>${escapeHTML(item.body || item.excerpt || '')}</p>` : `<p>${escapeHTML(body)}</p>`;
+    return `<article class="card">${item.content_type==='joke'||item.content_type==='riddle' ? '' : `<div class="cover">${image}</div>`}<div class="card-body"><div class="meta"><span class="tag">${escapeHTML(category)}</span><span>${escapeHTML(typeNames[item.content_type] || '')}</span></div><h3>${escapeHTML(item.title)}</h3>${directJoke}${actions}</div></article>`;
+  }
+  function renderGrid(target, items, emptyText='अभी यहाँ कोई सामग्री प्रकाशित नहीं हुई है।') {
+    const el = $(target); if (!el) return;
+    el.innerHTML = items.length ? items.map(cardMarkup).join('') : `<div class="empty">${escapeHTML(emptyText)}</div>`;
+  }
+  function matchesCategory(item) { return state.categoryId==='all' || item.category_id===state.categoryId; }
+  function renderCategories() {
+    const cats = state.categories.filter(c => c.is_active);
+    $('#categoryChips').innerHTML = `<button class="chip ${state.categoryId==='all'?'active':''}" data-category="all">सभी</button>` + cats.map(c=>`<button class="chip ${state.categoryId===c.id?'active':''}" data-category="${c.id}">${escapeHTML(c.name)}</button>`).join('');
+  }
+  function setPage(page) {
+    state.page = page; state.categoryId='all'; state.search=''; $('#siteSearch').value='';
+    $('#searchSection').classList.add('hidden'); $('#homeSections').classList.toggle('hidden',page!=='home'); $('#categorySection').classList.remove('hidden'); $('#listingPage').classList.toggle('hidden',page==='home'); $('#hero').classList.toggle('hidden',page!=='home');
+    $$('.navlinks [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+    if (page!=='home') {
+      const type = pageTypes[page];
+      $('#listingTitle').textContent = {stories:'कहानियाँ',ebooks:'ई-बुक्स',jokes:'मजेदार जोक्स',riddles:'पहेलियाँ'}[page] || 'सामग्री';
+      $('#listingDescription').textContent = 'RP Book World पर प्रकाशित सामग्री';
+      renderGrid('#listingGrid', state.content.filter(x=>x.content_type===type));
+    } else renderHome();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function renderHome() {
+    const stories=state.content.filter(x=>x.content_type==='story');
+    const ebooks=state.content.filter(x=>x.content_type==='ebook');
+    const fun=state.content.filter(x=>x.content_type==='joke'||x.content_type==='riddle');
+    renderGrid('#featuredGrid',stories.filter(x=>x.featured).slice(0,3).length?stories.filter(x=>x.featured).slice(0,3):stories.slice(0,3));
+    renderGrid('#homeEbooks',ebooks.slice(0,3)); renderGrid('#homeFun',fun.slice(0,3));
+    $('#statStories').textContent=stories.length; $('#statEbooks').textContent=ebooks.length; $('#statJokes').textContent=fun.length;
+  }
+  function renderSearch(query) {
+    state.search=query.toLocaleLowerCase('hi');
+    if (!query) { $('#searchSection').classList.add('hidden'); $('#hero').classList.toggle('hidden',state.page!=='home'); $('#categorySection').classList.remove('hidden'); $('#homeSections').classList.toggle('hidden',state.page!=='home'); $('#listingPage').classList.toggle('hidden',state.page==='home'); return; }
+    $('#hero').classList.add('hidden'); $('#categorySection').classList.add('hidden'); $('#homeSections').classList.add('hidden'); $('#listingPage').classList.add('hidden'); $('#searchSection').classList.remove('hidden');
+    const found=state.content.filter(x=>[x.title,x.excerpt,x.body,x.answer,x.category?.name].join(' ').toLocaleLowerCase('hi').includes(state.search));
+    $('#searchSummary').textContent=`“${query}” के लिए ${found.length} नतीजे मिले।`; renderGrid('#searchGrid',found,'इस नाम से कोई सामग्री नहीं मिली।');
+  }
+  async function loadPublic() {
+    if (!configReady) { showNotice('वेबसाइट को Supabase से जोड़ने के लिए कोड में Project URL और Publishable Key भरनी बाकी है।'); return; }
+    const [cats,content]=await Promise.all([
+      db.from('rpw_categories').select('id,content_type,name,slug,sort_order,is_active').eq('is_active',true).order('sort_order'),
+      db.from('rpw_content').select('id,title,slug,content_type,excerpt,body,answer,category_id,cover_path,status,seo_title,seo_description,featured,published_at,created_at,category:rpw_categories(name,slug)').eq('status','published').order('published_at',{ascending:false,nullsFirst:false})
+    ]);
+    if (cats.error || content.error) { showNotice('डेटाबेस से सामग्री लोड नहीं हो सकी। Supabase SQL Setup और Table permissions लागू हैं या नहीं, यह देखें।',true); console.error(cats.error,content.error); return; }
+    state.categories=cats.data||[]; state.content=content.data||[]; renderCategories(); renderHome();
+    if (state.page!=='home') setPage(state.page);
+  }
+  const originalTitle = document.title;
+  const descriptionMeta = document.querySelector('meta[name="description"]');
+  const originalDescription = descriptionMeta?.content || '';
+  function openReader(id) {
+    const item=state.content.find(x=>x.id===id); if (!item) return;
+    document.title = (item.seo_title || item.title) + ' | RP Book World';
+    if (descriptionMeta) descriptionMeta.content = item.seo_description || item.excerpt || originalDescription;
+    $('#readerMeta').innerHTML=`<span class="tag">${escapeHTML(item.category?.name||typeNames[item.content_type])}</span>`;
+    $('#readerTitle').textContent=item.title; $('#readerBody').textContent=item.body || item.excerpt || 'इस सामग्री का विवरण उपलब्ध नहीं है।';
+    $('#readerActions').innerHTML=item.content_type==='ebook'?`<button class="btn btn-primary" data-ebook="${item.id}">ई-बुक खोलें ↗</button>`:'';
+    $('#readerModal').classList.add('show'); document.body.style.overflow='hidden';
+  }
+  function closeReader(){ $('#readerModal').classList.remove('show'); document.body.style.overflow=''; document.title=originalTitle; if(descriptionMeta) descriptionMeta.content=originalDescription; }
+  async function openEbook(id) {
+    const tab=window.open('about:blank','_blank');
+    try {
+      const {data,error}=await db.functions.invoke('ebook-link',{body:{content_id:id}});
+      if(error || !data?.signed_url) throw error || new Error(data?.error||'PDF लिंक उपलब्ध नहीं है।');
+      if(tab) tab.location.href=data.signed_url; else location.href=data.signed_url;
+    } catch(err) { if(tab) tab.close(); alert('ई-बुक अभी नहीं खुल सकी। कृपया थोड़ी देर बाद कोशिश करें।'); console.error(err); }
+  }
+  document.addEventListener('click', e=>{
+    const pageBtn=e.target.closest('[data-page]'); if(pageBtn){setPage(pageBtn.dataset.page);return;}
+    const open=e.target.closest('[data-open]'); if(open){openReader(open.dataset.open);return;}
+    const answer=e.target.closest('[data-answer]'); if(answer){const box=$(`#answer-${CSS.escape(answer.dataset.answer)}`); if(box){box.classList.toggle('hidden');answer.textContent=box.classList.contains('hidden')?'जवाब देखें':'जवाब छिपाएँ';}return;}
+    const ebook=e.target.closest('[data-ebook]'); if(ebook){openEbook(ebook.dataset.ebook);return;}
+    const chip=e.target.closest('[data-category]'); if(chip){state.categoryId=chip.dataset.category;renderCategories();const filtered=state.content.filter(matchesCategory);if(state.page==='home'){renderGrid('#featuredGrid',filtered.filter(x=>x.content_type==='story').slice(0,3));renderGrid('#homeEbooks',filtered.filter(x=>x.content_type==='ebook').slice(0,3));renderGrid('#homeFun',filtered.filter(x=>x.content_type==='joke'||x.content_type==='riddle').slice(0,3));}else renderGrid('#listingGrid',filtered.filter(x=>x.content_type===pageTypes[state.page]));}
+  });
+  $('#closeReader').addEventListener('click',closeReader); $('#readerModal').addEventListener('click',e=>{if(e.target.id==='readerModal')closeReader();}); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReader();});
+  $('#siteSearch').addEventListener('input',e=>renderSearch(e.target.value.trim())); $('#clearSearch').addEventListener('click',()=>{ $('#siteSearch').value='';renderSearch('');setPage('home'); });
 
-        // Search Engine
-        function searchBooks() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = booksData.filter(b => 
-                b.title.toLowerCase().includes(query) || 
-                b.author.toLowerCase().includes(query) ||
-                b.desc.toLowerCase().includes(query)
-            );
-            displayBooks(filtered);
-        }
+  loadPublic();
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const SUPABASE_URL = window.RPW_CONFIG?.supabaseUrl || '';
+  const SUPABASE_PUBLISHABLE_KEY = window.RPW_CONFIG?.supabasePublishableKey || '';
+  const COVER_BUCKET = 'book-covers';
+  const PDF_BUCKET = 'ebooks-secure';
+  const configReady = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && !SUPABASE_URL.includes('YOUR_PROJECT_REF') && !SUPABASE_PUBLISHABLE_KEY.includes('YOUR_SUPABASE_PUBLISHABLE_KEY') && window.supabase?.createClient);
+  const db = configReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
+  const $ = (s,root=document)=>root.querySelector(s);
+  const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const cleanText = value => String(value ?? '').trim();
+  const typeNames = {story:'कहानी',ebook:'ई-बुक',joke:'जोक',riddle:'पहेली'};
+  const state = {adminUser:null,adminRows:[],adminCategories:[],editingId:null,oldCover:null,oldPdf:null};
 
-        // Category Filter
-        function filterCategory(e, cat) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            e.target.classList.add('active');
-            
-            if(cat === 'all') {
-                displayBooks(booksData);
-            } else {
-                const filtered = booksData.filter(b => b.category === cat);
-                displayBooks(filtered);
-            }
-        }
+  function message(target,text,error=false){const el=$(target);if(!el)return;el.innerHTML=`<div class="alert ${error?'error':'success'}">${escapeHTML(text)}</div>`;}
+  function showLogin(){ $('#studioLogin').classList.remove('hidden'); $('#studioDashboard').classList.add('hidden'); }
+  function setStudioTab(tab) {
+    const names={overview:['Dashboard','आपकी वेबसाइट की सामग्री एक ही जगह से मैनेज करें।'],content:['सभी कंटेंट','सभी Draft और Published सामग्री'],editor:['कंटेंट एडिटर','नई सामग्री जोड़ें या मौजूदा सामग्री बदलें'],categories:['कैटेगरी मैनेजमेंट','अपनी वेबसाइट की कैटेगरी बनाएँ और प्रबंधित करें']};
+    $$('.studio-tab').forEach(el=>el.classList.add('hidden'));
+    const el=$('#studio'+tab.charAt(0).toUpperCase()+tab.slice(1)); if(el)el.classList.remove('hidden');
+    $$('#studioDashboard [data-stab]').forEach(b=>b.classList.toggle('active',b.dataset.stab===tab));
+    $('#studioHeading').textContent=names[tab][0]; $('#studioSubheading').textContent=names[tab][1];
+    if(tab==='editor'&&!state.editingId) clearEditor(); if(tab==='content'||tab==='overview') loadAdminContent(); if(tab==='categories') loadAdminCategories();
+  }
+  async function checkAdmin(session) {
+    if(!session?.user){showLogin();return false;}
+    const {data,error}=await db.rpc('rpw_is_admin');
+    if(error||data!==true){await db.auth.signOut();message('#loginMessage','इस ईमेल को Admin अनुमति नहीं मिली है। Supabase में Admin user ID जोड़ें।',true);showLogin();return false;}
+    state.adminUser=session.user; $('#adminEmailLabel').textContent=session.user.email||'Admin'; $('#studioLogin').classList.add('hidden'); $('#studioDashboard').classList.remove('hidden'); await loadAdminContent(); await loadAdminCategories(); return true;
+  }
+  function clearEditor(){state.editingId=null;state.oldCover=null;state.oldPdf=null;$('#contentForm').reset();$('#editorHeading').textContent='नया कंटेंट जोड़ें';$('#fStatus').value='draft';$('#editorMessage').innerHTML='';updateTypeFields();renderAdminCategorySelect();}
+  function updateTypeFields(){const t=$('#fType').value;$('#answerField').classList.toggle('hidden',t!=='riddle');$('#pdfField').classList.toggle('hidden',t!=='ebook');$('#coverHelp').textContent=t==='ebook'||t==='story'?'कवर इमेज अपलोड करना बेहतर रहेगा।':'कवर वैकल्पिक है।';}
+  function renderAdminCategorySelect(selected=''){const type=$('#fType').value;const list=state.adminCategories.filter(c=>c.content_type===type&&c.is_active);$('#fCategory').innerHTML='<option value="">बिना कैटेगरी</option>'+list.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${escapeHTML(c.name)}</option>`).join('');}
+  function rowsMarkup(rows){if(!rows.length)return '<div class="empty">अभी कोई कंटेंट नहीं है।</div>';return `<table><thead><tr><th>शीर्षक</th><th>प्रकार</th><th>स्थिति</th><th>बदला गया</th><th>कार्य</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeHTML(x.title)}</td><td>${escapeHTML(typeNames[x.content_type])}</td><td><span class="status ${x.status}">${x.status==='published'?'Published':'Draft'}</span></td><td>${new Date(x.updated_at||x.created_at).toLocaleDateString('hi-IN')}</td><td><button class="btn btn-secondary btn-small" data-edit="${x.id}">Edit</button> <button class="btn btn-secondary btn-small" data-delete="${x.id}">Delete</button></td></tr>`).join('')}</tbody></table>`;}
+  async function loadAdminContent(){if(!state.adminUser)return;const {data,error}=await db.from('rpw_content').select('*').order('updated_at',{ascending:false});if(error){console.error(error);message('#editorMessage','कंटेंट लोड नहीं हुआ: '+error.message,true);return;}state.adminRows=data||[];$('#mTotal').textContent=state.adminRows.length;$('#mPublished').textContent=state.adminRows.filter(x=>x.status==='published').length;$('#mDraft').textContent=state.adminRows.filter(x=>x.status==='draft').length;$('#mEbooks').textContent=state.adminRows.filter(x=>x.content_type==='ebook').length;$('#allRows').innerHTML=rowsMarkup(state.adminRows);$('#recentRows').innerHTML=rowsMarkup(state.adminRows.slice(0,5));}
+  async function loadAdminCategories(){if(!state.adminUser)return;const {data,error}=await db.from('rpw_categories').select('*').order('content_type').order('sort_order');if(error){console.error(error);return;}state.adminCategories=data||[];renderAdminCategorySelect($('#fCategory')?.value||'');$('#categoryRows').innerHTML=state.adminCategories.length?state.adminCategories.map(c=>`<div class="category-item"><span>${escapeHTML(c.name)} <small style="color:#8f9bb6">(${escapeHTML(typeNames[c.content_type])})</small></span><button class="btn btn-secondary btn-small" data-toggle-category="${c.id}" data-active="${c.is_active}">${c.is_active?'छिपाएँ':'दिखाएँ'}</button></div>`).join(''):'<div class="empty">अभी कोई कैटेगरी नहीं है।</div>';}
+  function slugify(value){return String(value).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,150)||`content-${Date.now()}`;}
+  async function uploadFile(bucket,file,folder){if(!file)return null;const allowed=bucket===COVER_BUCKET?['image/jpeg','image/png','image/webp']:['application/pdf'];if(!allowed.includes(file.type))throw new Error('इस फाइल का प्रकार स्वीकार नहीं है।');const max=bucket===COVER_BUCKET?5*1024*1024:40*1024*1024;if(file.size>max)throw new Error('फाइल तय अधिकतम साइज से बड़ी है।');const ext=file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'');const path=`${folder}/${crypto.randomUUID()}.${ext}`;const {data,error}=await db.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;return data.path;}
+  async function saveContent(forceStatus){const btn=$('#saveDraftBtn');btn.disabled=true;$('#editorMessage').innerHTML='';try{
+    const title=cleanText($('#fTitle').value),type=$('#fType').value,body=cleanText($('#fBody').value);if(!title||!body)throw new Error('शीर्षक और मुख्य सामग्री भरना ज़रूरी है।');if(type==='riddle'&&!cleanText($('#fAnswer').value))throw new Error('पहेली का जवाब भी भरें।');
+    let coverPath=state.oldCover,pdfPath=state.oldPdf;const coverFile=$('#fCover').files[0],pdfFile=$('#fPdf').files[0];
+    if(coverFile)coverPath=await uploadFile(COVER_BUCKET,coverFile,'content-covers');if(type==='ebook'&&pdfFile)pdfPath=await uploadFile(PDF_BUCKET,pdfFile,'ebooks');if(type==='ebook'&&!pdfPath)throw new Error('ई-बुक के लिए PDF फाइल अपलोड करें।');
+    const status=forceStatus||$('#fStatus').value,old=state.adminRows.find(x=>x.id===state.editingId);
+    const payload={content_type:type,title,slug:cleanText($('#fSlug').value)||slugify(title),excerpt:cleanText($('#fExcerpt').value),body,answer:type==='riddle'?cleanText($('#fAnswer').value):null,category_id:$('#fCategory').value||null,cover_path:coverPath,pdf_path:type==='ebook'?pdfPath:null,status,seo_title:cleanText($('#fSeoTitle').value)||title,seo_description:cleanText($('#fSeoDescription').value)||cleanText($('#fExcerpt').value),featured:$('#fFeatured').checked,published_at:status==='published'?(old?.published_at||new Date().toISOString()):null,updated_at:new Date().toISOString()};
+    const result=state.editingId?await db.from('rpw_content').update(payload).eq('id',state.editingId).select().single():await db.from('rpw_content').insert(payload).select().single();if(result.error)throw result.error;
+    if(old?.cover_path && old.cover_path!==coverPath) await db.storage.from(COVER_BUCKET).remove([old.cover_path]);
+    if(old?.pdf_path && old.pdf_path!==pdfPath) await db.storage.from(PDF_BUCKET).remove([old.pdf_path]);
+    state.editingId=result.data.id;state.oldCover=coverPath;state.oldPdf=pdfPath;message('#editorMessage',status==='published'?'कंटेंट सफलतापूर्वक Publish हो गया।':'कंटेंट Draft के रूप में सेव हो गया।');await loadAdminContent();$('#editorHeading').textContent='कंटेंट अपडेट करें';
+  }catch(err){console.error(err);message('#editorMessage',err.message||'सेव करते समय समस्या हुई।',true);}finally{btn.disabled=false;}}
+  async function editContent(id){const item=state.adminRows.find(x=>x.id===id);if(!item)return;state.editingId=id;state.oldCover=item.cover_path;state.oldPdf=item.pdf_path;$('#fType').value=item.content_type;updateTypeFields();renderAdminCategorySelect(item.category_id||'');$('#fTitle').value=item.title||'';$('#fSlug').value=item.slug||'';$('#fExcerpt').value=item.excerpt||'';$('#fBody').value=item.body||'';$('#fAnswer').value=item.answer||'';$('#fSeoTitle').value=item.seo_title||'';$('#fSeoDescription').value=item.seo_description||'';$('#fStatus').value=item.status;$('#fFeatured').checked=!!item.featured;$('#fCover').value='';$('#fPdf').value='';$('#coverHelp').textContent=item.cover_path?'पहले से कवर अपलोड है। नया चुनेंगे तो बदल जाएगा।':'कोई कवर अपलोड नहीं है।';$('#pdfHelp').textContent=item.pdf_path?'पहले से PDF अपलोड है। नई चुनेंगे तो बदल जाएगी।':'PDF अपलोड करें।';$('#editorHeading').textContent='कंटेंट एडिट करें';$('#editorMessage').innerHTML='';setStudioTab('editor');}
+  async function deleteContent(id){const item=state.adminRows.find(x=>x.id===id);if(!item||!confirm(`“${item.title}” को हमेशा के लिए डिलीट करना है?`))return;const {error}=await db.from('rpw_content').delete().eq('id',id);if(error){alert('डिलीट नहीं हुआ: '+error.message);return;}if(item.cover_path)await db.storage.from(COVER_BUCKET).remove([item.cover_path]);if(item.pdf_path)await db.storage.from(PDF_BUCKET).remove([item.pdf_path]);await loadAdminContent();}
 
-        // Checkout & Auth Mock Trigger
-        function initiatePurchase(bookId) {
-            const book = booksData.find(b => b.id === bookId);
-            alert(`Aapne chuni hai: "${book.title}" (₹${book.price})\n\nPhase 2 mein yahan Razorpay Gateway & Google Login pop-up trigger hoga!`);
-        }
+  function previewContent(){
+    if(!$('#contentForm').reportValidity())return;
+    const title=cleanText($('#fTitle').value),body=cleanText($('#fBody').value),excerpt=cleanText($('#fExcerpt').value),answer=cleanText($('#fAnswer').value);
+    $('#previewTitle').textContent=title||'बिना शीर्षक';$('#previewExcerpt').textContent=excerpt;$('#previewBody').textContent=body;
+    const answerBox=$('#previewAnswer');answerBox.classList.toggle('hidden',$('#fType').value!=='riddle');answerBox.textContent='जवाब: '+answer;
+    const coverBox=$('#previewCover');const file=$('#fCover').files[0];let imageUrl='';if(file)imageUrl=URL.createObjectURL(file);else if(state.oldCover)imageUrl=db.storage.from(COVER_BUCKET).getPublicUrl(state.oldCover).data.publicUrl;
+    if(imageUrl){coverBox.classList.remove('hidden');coverBox.innerHTML=`<img src="${escapeHTML(imageUrl)}" alt="${escapeHTML(title)}">`;}else coverBox.classList.add('hidden');
+    $('#previewModal').classList.add('show');
+  }
+  async function initStudio(){
+    if(!configReady){message('#loginMessage','पहले इस index.html में Supabase Project URL और Publishable Key भरें।',true);return;}
+    $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginMessage').innerHTML='';const {data,error}=await db.auth.signInWithPassword({email:$('#loginEmail').value.trim(),password:$('#loginPassword').value});if(error){message('#loginMessage','लॉगिन नहीं हुआ। ईमेल और पासवर्ड जाँचें।',true);return;}await checkAdmin(data.session);});
+    $('#logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();state.adminUser=null;showLogin();});
+    $('#contentForm').addEventListener('submit',e=>{e.preventDefault();saveContent();});$('#previewBtn').addEventListener('click',previewContent);$('#closePreview').addEventListener('click',()=>$('#previewModal').classList.remove('show'));$('#previewModal').addEventListener('click',e=>{if(e.target.id==='previewModal')$('#previewModal').classList.remove('show');});$('#publishBtn').addEventListener('click',()=>{if($('#contentForm').reportValidity())saveContent('published');});$('#cancelEditBtn').addEventListener('click',()=>{clearEditor();setStudioTab('content');});$('#resetEditor').addEventListener('click',clearEditor);$('#fType').addEventListener('change',()=>{updateTypeFields();renderAdminCategorySelect();});
+    $('#categoryForm').addEventListener('submit',async e=>{e.preventDefault();const name=cleanText($('#newCatName').value),type=$('#newCatType').value;if(!name)return;const slug=slugify(name);const {error}=await db.from('rpw_categories').insert({name,slug,content_type:type,is_active:true,sort_order:100});if(error){alert('कैटेगरी नहीं जुड़ी: '+error.message);return;}$('#newCatName').value='';await loadAdminCategories();});
+    $('#studioDashboard').addEventListener('click',e=>{const tab=e.target.closest('[data-stab]');if(tab){setStudioTab(tab.dataset.stab);return;}const edit=e.target.closest('[data-edit]');if(edit){editContent(edit.dataset.edit);return;}const del=e.target.closest('[data-delete]');if(del){deleteContent(del.dataset.delete);return;}const toggle=e.target.closest('[data-toggle-category]');if(toggle){const id=toggle.dataset.toggleCategory,active=toggle.dataset.active==='true';db.from('rpw_categories').update({is_active:!active}).eq('id',id).then(({error})=>{if(error)alert(error.message);else loadAdminCategories();});}});
+    const {data:{session}}=await db.auth.getSession();if(session)await checkAdmin(session);else showLogin();
+    // Do not make Database calls inside onAuthStateChange; Supabase auth uses an internal lock.
+    db.auth.onAuthStateChange((_event,session)=>{if(!session){state.adminUser=null;showLogin();}});
+  }
+  initStudio();
+})();
+</script>
 
-        function openLibraryNotice() {
-            alert("My Library access karne ke liye aapko Google account se login karna hoga (Supabase Auth Phase 2 mein integrate hoga).");
-        }
-
-        // Initial Initialization
-        displayBooks(booksData);
-    </script>
+<script>
+(() => {
+  const legalPages = new Set(['about','contact','privacy','terms','disclaimer']);
+  const titles = {about:'हमारे बारे में | RP Book World',contact:'संपर्क करें | RP Book World',privacy:'प्राइवेसी पॉलिसी | RP Book World',terms:'नियम और शर्तें | RP Book World',disclaimer:'डिस्क्लेमर | RP Book World'};
+  function route() {
+    const params = new URLSearchParams(location.search);
+    const studio = params.get('studio') === '1';
+    const key = studio ? 'studio' : (params.get('page') || 'home').toLowerCase();
+    const legal = legalPages.has(key);
+    document.getElementById('publicApp').classList.toggle('hidden', studio || legal);
+    document.getElementById('legalPage').classList.toggle('hidden', !legal);
+    document.getElementById('studioApp').classList.toggle('hidden', !studio);
+    document.body.classList.toggle('studio-mode', studio);
+    document.querySelectorAll('[data-legal]').forEach(el => el.classList.toggle('hidden', el.dataset.legal !== key));
+    if (studio) {
+      document.title = 'RP Book World Studio | Admin Login';
+      const robots = document.querySelector('meta[name="robots"]'); if (robots) robots.content = 'noindex,nofollow';
+    } else if (legal) {
+      document.title = titles[key];
+      const robots = document.querySelector('meta[name="robots"]'); if (robots) robots.content = 'index,follow';
+    } else {
+      document.title = 'RP Book World | कहानियाँ, ई-बुक्स, जोक्स और पहेलियाँ';
+      const robots = document.querySelector('meta[name="robots"]'); if (robots) robots.content = 'index,follow';
+      if (['stories','ebooks','jokes','riddles'].includes(key)) {
+        const btn = document.querySelector(`[data-page="${key}"]`); if (btn) btn.click();
+      } else if (key === 'home') {
+        const btn = document.querySelector('[data-page="home"]'); if (btn) btn.click();
+      }
+    }
+  }
+  route();
+})();
+</script>
 </body>
 </html>
